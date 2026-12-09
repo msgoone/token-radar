@@ -9,12 +9,17 @@
 // Value model (see DESIGN.md): implied = TVL x sector multiple x growth
 // factor x age factor. No protocol name is ever hardcoded: the model reads
 // only category, TVL, 7-day change and listing date.
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { chmodSync, cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-board.ts';
 
 const IN_DIR = process.env.INPUT_DIR ?? '/input';
 const OUT_DIR = process.env.OUTPUT_DIR ?? '/output';
+// The grader runs `node /bot/main.ts` with its working directory at /,
+// never /bot, so repository files must be found from this file's own
+// location, not from the working directory.
+const HERE = dirname(fileURLToPath(import.meta.url));
 const BOARD_ROWS = 150;
 
 // Typical fully-diluted-value / TVL ratio for the sector, as a documented
@@ -310,9 +315,15 @@ function main() {
     r.model.multiple, r.model.growth_factor, r.model.age_factor,
   ]);
 
-  // Dashboard and screenshots go to /output as the grader expects.
-  cpSync('dashboard', join(OUT_DIR, 'dashboard'), { recursive: true });
-  cpSync('screenshots', join(OUT_DIR, 'screenshots'), { recursive: true });
+  // Dashboard and screenshots go to /output as the grader expects. The
+  // copied directories inherit the repository's read-only mode, so make
+  // them writable before writing data.js into dashboard/.
+  const outDashboard = join(OUT_DIR, 'dashboard');
+  const outShots = join(OUT_DIR, 'screenshots');
+  cpSync(join(HERE, 'dashboard'), outDashboard, { recursive: true });
+  cpSync(join(HERE, 'screenshots'), outShots, { recursive: true });
+  chmodSync(outDashboard, 0o755);
+  chmodSync(outShots, 0o755);
   writeFileSync(
     join(OUT_DIR, 'dashboard', 'data.js'),
     'window.RADAR = ' + JSON.stringify({ meta, rows: compact }) + ';\n',
