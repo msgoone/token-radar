@@ -1,0 +1,104 @@
+:root {
+  --bg: #0a0f1e; --panel: #111a2e; --line: #22304d; --text: #e8eefc;
+  --muted: #93a3c4; --amber: #f5a623; --green: #3fce8f; --red: #f26d6d;
+  --blue: #5b8def; --teal: #2bc8b7; --purple: #a78bfa; --orange: #f07f3c;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.top { padding: 28px 28px 8px; border-bottom: 1px solid var(--line); }
+.brand { font: 700 26px/1 var(--mono); letter-spacing: 2px; color: var(--amber); }
+.brand .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  background: var(--amber); margin-right: 10px; box-shadow: 0 0 12px var(--amber); }
+.tag { color: var(--muted); margin: 8px 0 16px; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 14px; }
+.counts div { display: flex; gap: 8px; align-items: baseline; }
+.counts dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
+.counts dd { margin: 0; font: 700 20px var(--mono); color: var(--amber); }
+
+/* Hero band: one landing point. */
+.hero { display: grid; grid-template-columns: 7fr 5fr; gap: 28px;
+  padding: 20px 28px; border-bottom: 1px solid var(--line); }
+.hero-label { margin: 0 0 4px; color: var(--muted); font-size: 12px;
+  text-transform: uppercase; letter-spacing: 1px; }
+.hero-num { margin: 0; font: 700 56px/1.05 var(--mono); color: var(--amber); }
+.hero-sub { margin: 10px 0 0; color: var(--muted); }
+.hero-sub b { color: var(--text); }
+.hero-bars h2, .panel h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--amber); }
+.bar-row { display: grid; grid-template-columns: 140px 1fr 112px; gap: 10px;
+  align-items: center; margin-bottom: 8px; font-size: 13px; }
+.bar-row .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bar-row .vl { font-family: var(--mono); text-align: right; }
+.bar-track { display: block; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.bar-fill { display: block; height: 100%; background: var(--amber); border-radius: 4px; }
+.bar-fill.g { background: var(--green); }
+.bar-fill.r { background: var(--red); }
+
+/* Three different chart shapes, side by side. */
+.panels { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;
+  padding: 20px 28px; border-bottom: 1px solid var(--line); }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
+.donut-wrap { display: flex; gap: 16px; align-items: center; }
+.legend { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.legend li { margin-bottom: 6px; display: flex; gap: 8px; align-items: baseline; }
+.legend .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.legend .n { font-family: var(--mono); color: var(--muted); margin-left: auto; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; padding: 16px 28px;
+  background: var(--panel); border-bottom: 1px solid var(--line); }
+.controls input, .controls select, .controls button {
+  background: var(--bg); color: var(--text); border: 1px solid var(--line);
+  border-radius: 6px; padding: 8px 10px; font: inherit; }
+.controls input[type="search"] { flex: 1 1 220px; }
+.controls button { cursor: pointer; color: var(--amber); border-color: var(--amber); }
+.min { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.min input { width: 130px; }
+main { padding: 0 28px 20px; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--line);
+  white-space: nowrap; }
+th { color: var(--muted); font-size: 12px; text-transform: uppercase;
+  letter-spacing: 1px; cursor: pointer; user-select: none; }
+th:hover { color: var(--amber); }
+td.num, th.num { text-align: right; font-family: var(--mono); }
+td.num { font-family: var(--mono); }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--panel); }
+tbody tr.sel { background: #1a2b4d; }
+.up { color: var(--green); } .down { color: var(--red); }
+.badge { display: inline-block; background: var(--amber); color: #111;
+  font: 700 11px var(--mono); border-radius: 4px; padding: 2px 6px; }
+.chip { display: inline-block; background: var(--green); color: #06130c;
+  font: 700 11px var(--mono); border-radius: 4px; padding: 2px 6px; }
+.imp { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; }
+.imp .bar-track { width: 90px; height: 5px; }
+.empty { color: var(--muted); padding: 20px 0; }
+#detail { position: fixed; top: 0; right: 0; width: min(460px, 94vw); height: 100%;
+  overflow: auto; background: var(--panel); border-left: 1px solid var(--line);
+  padding: 24px; box-shadow: -8px 0 30px rgba(0,0,0,.5); }
+#detail h2 { margin: 0 0 4px; font-size: 22px; }
+#detail h3 { margin: 20px 0 8px; font-size: 13px; text-transform: uppercase;
+  letter-spacing: 1px; color: var(--amber); }
+#close { position: absolute; top: 12px; right: 16px; background: none; border: none;
+  color: var(--muted); font-size: 26px; cursor: pointer; }
+.status { color: var(--muted); margin: 0 0 12px; }
+#dFacts { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; margin: 0; }
+#dFacts dt { color: var(--muted); } #dFacts dd { margin: 0; font-family: var(--mono); }
+.model { font-family: var(--mono); font-size: 13px; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 6px; padding: 10px; }
+#dSteps { margin: 0; padding-left: 20px; }
+#dSteps li { margin-bottom: 10px; }
+footer { padding: 8px 28px 32px; color: var(--muted); max-width: 980px; }
+footer h3 { color: var(--text); margin-bottom: 4px; }
+footer p { margin: 6px 0; }
+.src { font-size: 13px; }
+@media (max-width: 900px) {
+  .hero, .panels { grid-template-columns: 1fr; }
+  .hero-num { font-size: 40px; }
+}
+@media (max-width: 760px) {
+  .top, .controls, main, footer, .hero, .panels { padding-left: 14px; padding-right: 14px; }
+  th:nth-child(4), td:nth-child(4), th:nth-child(6), td:nth-child(6) { display: none; }
+}

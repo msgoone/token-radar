@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — 40 Pre-Token Protocols Ranked by Implied Value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="dot"></span>TOKEN RADAR</div>
+  <p class="tag">Every protocol that records no token, ranked by what its launch would be worth.</p>
+  <dl class="counts" id="counts"></dl>
+</header>
+
+<section class="hero" aria-label="Headline">
+  <div class="hero-main">
+    <p class="hero-label">Total implied value · <span id="heroRows"></span> pre-token protocols</p>
+    <p class="hero-num" id="heroTotal"></p>
+    <p class="hero-sub" id="heroTop"></p>
+  </div>
+  <div class="hero-bars">
+    <h2>Top 5 by implied value</h2>
+    <div id="topBars"></div>
+  </div>
+</section>
+
+<section class="panels">
+  <div class="panel">
+    <h2>Board by category</h2>
+    <div class="donut-wrap"><svg id="donut" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Board rows by category"></svg>
+    <ul id="donutLegend" class="legend"></ul></div>
+  </div>
+  <div class="panel">
+    <h2>Fastest growers · 7d · log bars</h2>
+    <div id="movers"></div>
+  </div>
+  <div class="panel">
+    <h2>Watchlist by category</h2>
+    <div id="watchBars"></div>
+  </div>
+</section>
+
+<section class="controls">
+  <input id="q" type="search" placeholder="Search a protocol…" aria-label="Search protocols">
+  <select id="cat" aria-label="Filter by category"><option value="">All categories</option></select>
+  <select id="chain" aria-label="Filter by chain"><option value="">All chains</option></select>
+  <label class="min">Min TVL $<input id="minTvl" type="number" value="0" min="0" step="10000000"></label>
+  <button id="reset" type="button">Reset</button>
+</section>
+<main>
+  <table id="board">
+    <thead><tr>
+      <th data-k="rank">Rank</th><th data-k="name">Protocol</th><th data-k="category">Category</th>
+      <th data-k="chain">Chain</th><th data-k="tvl">TVL</th><th data-k="chg">7d</th>
+      <th data-k="implied">Implied value</th><th>Signal</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="empty" id="empty" hidden>No protocol matches the filter.</p>
+</main>
+<aside id="detail" hidden>
+  <button id="close" type="button" aria-label="Close detail">×</button>
+  <h2 id="dName"></h2>
+  <p id="dStatus" class="status"></p>
+  <dl id="dFacts"></dl>
+  <h3>How the implied value is built</h3>
+  <p id="dModel" class="model"></p>
+  <h3>Farm plan — what to do, what it costs, how long it takes</h3>
+  <ol id="dSteps"></ol>
+</aside>
+<footer>
+  <h3>Method</h3>
+  <p>Implied value = TVL × sector multiple × growth factor × age factor, all from the
+  snapshot's own figures (2026-11-14, DefiLlama). Sector multiple is a documented
+  assumption by category (Dexs/Lending 0.35, RWA/Yield 0.30, most others 0.25);
+  growth factor is 1 + the 7-day TVL change, clamped to −50%/+100%; age factor is
+  0.7 + 0.15 × years listed, capped at 2 years. No protocol name is hardcoded.</p>
+  <p>The board holds protocols that record no token. <span id="liveCount"></span> protocols
+  whose token already trades are tracked separately and excluded: their launch already
+  happened, so they are not launch candidates. A protocol "records no token" in
+  DefiLlama; that is not proof it has none.</p>
+  <p class="src">Source: DefiLlama protocols, fetched 2026-11-14. Floor $50,000,000.</p>
+</footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
