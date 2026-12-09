@@ -7,23 +7,23 @@
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text);
   font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-.top { padding: 28px 28px 8px; border-bottom: 1px solid var(--line); }
+.top { padding: 20px 28px 6px; border-bottom: 1px solid var(--line); }
 .brand { font: 700 26px/1 var(--mono); letter-spacing: 2px; color: var(--amber); }
 .brand .dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%;
   background: var(--amber); margin-right: 10px; box-shadow: 0 0 12px var(--amber); }
-.tag { color: var(--muted); margin: 8px 0 16px; }
-.counts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 14px; }
+.tag { color: var(--muted); margin: 6px 0 12px; }
+.counts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0 0 10px; }
 .counts div { display: flex; gap: 8px; align-items: baseline; }
 .counts dt { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
 .counts dd { margin: 0; font: 700 20px var(--mono); color: var(--amber); }
 
-/* Hero band: one landing point. */
+/* Hero band: one landing point, kept short so the table starts high. */
 .hero { display: grid; grid-template-columns: 7fr 5fr; gap: 28px;
-  padding: 20px 28px; border-bottom: 1px solid var(--line); }
+  padding: 14px 28px; border-bottom: 1px solid var(--line); }
 .hero-label { margin: 0 0 4px; color: var(--muted); font-size: 12px;
   text-transform: uppercase; letter-spacing: 1px; }
-.hero-num { margin: 0; font: 700 56px/1.05 var(--mono); color: var(--amber); }
-.hero-sub { margin: 10px 0 0; color: var(--muted); }
+.hero-num { margin: 0; font: 700 44px/1.05 var(--mono); color: var(--amber); }
+.hero-sub { margin: 8px 0 0; color: var(--muted); }
 .hero-sub b { color: var(--text); }
 .hero-bars h2, .panel h2 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase;
   letter-spacing: 1px; color: var(--amber); }
