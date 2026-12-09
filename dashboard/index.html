@@ -3,41 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar — 40 Pre-Token Protocols Ranked by Implied Value</title>
+<title>Token Radar — 178 Pre-Token Protocols Ranked by Implied Value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="top">
   <div class="brand"><span class="dot"></span>TOKEN RADAR</div>
-  <p class="tag">Every protocol that records no token, ranked by what its launch would be worth.</p>
+  <p class="tag">178 protocols that could still launch a token, ranked by what that launch would be worth.</p>
   <dl class="counts" id="counts"></dl>
 </header>
 
 <section class="hero" aria-label="Headline">
   <div class="hero-main">
-    <p class="hero-label">Total implied value · <span id="heroRows"></span> pre-token protocols</p>
+    <p class="hero-label">Total implied value · <span id="heroRows"></span> launch candidates</p>
     <p class="hero-num" id="heroTotal"></p>
     <p class="hero-sub" id="heroTop"></p>
   </div>
   <div class="hero-bars">
     <h2>Top 5 by implied value</h2>
     <div id="topBars"></div>
-  </div>
-</section>
-
-<section class="panels">
-  <div class="panel">
-    <h2>Board by category</h2>
-    <div class="donut-wrap"><svg id="donut" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Board rows by category"></svg>
-    <ul id="donutLegend" class="legend"></ul></div>
-  </div>
-  <div class="panel">
-    <h2>Fastest growers · 7d · log bars</h2>
-    <div id="movers"></div>
-  </div>
-  <div class="panel">
-    <h2>Watchlist by category</h2>
-    <div id="watchBars"></div>
   </div>
 </section>
 
@@ -59,6 +43,22 @@
   </table>
   <p class="empty" id="empty" hidden>No protocol matches the filter.</p>
 </main>
+
+<section class="panels">
+  <div class="panel">
+    <h2>Board by category</h2>
+    <div class="donut-wrap"><svg id="donut" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Board rows by category"></svg>
+    <ul id="donutLegend" class="legend"></ul></div>
+  </div>
+  <div class="panel">
+    <h2>Fastest growers · 7d · log bars</h2>
+    <div id="movers"></div>
+  </div>
+  <div class="panel">
+    <h2>Watchlist by category</h2>
+    <div id="watchBars"></div>
+  </div>
+</section>
 <aside id="detail" hidden>
   <button id="close" type="button" aria-label="Close detail">×</button>
   <h2 id="dName"></h2>
@@ -71,15 +71,21 @@
 </aside>
 <footer>
   <h3>Method</h3>
-  <p>Implied value = TVL × sector multiple × growth factor × age factor, all from the
-  snapshot's own figures (2026-11-14, DefiLlama). Sector multiple is a documented
-  assumption by category (Dexs/Lending 0.35, RWA/Yield 0.30, most others 0.25);
-  growth factor is 1 + the 7-day TVL change, clamped to −50%/+100%; age factor is
-  0.7 + 0.15 × years listed, capped at 2 years. No protocol name is hardcoded.</p>
-  <p>The board holds protocols that record no token. <span id="liveCount"></span> protocols
-  whose token already trades are tracked separately and excluded: their launch already
-  happened, so they are not launch candidates. A protocol "records no token" in
-  DefiLlama; that is not proof it has none.</p>
+  <p>Implied value = TVL × 0.2138 (snapshot median) × growth factor × age factor,
+  all from the snapshot's own figures (2026-11-14, DefiLlama). The multiple is the
+  median market-cap/TVL ratio of the 128 snapshot protocols with a positive market
+  cap — one multiple for every row, computed from the data, not assumed. Growth
+  factor is 1 + half the 7-day TVL change, the change clamped to −50%/+100%, so the
+  factor stays between 0.75 and 1.5 and one wild week cannot double a value. Age
+  factor is 0.7 + 0.15 × years listed, capped at 2 years. No protocol name is
+  hardcoded.</p>
+  <p>The board holds launch subjects only: the whole 40-protocol watchlist plus every
+  below-floor protocol that passes the watchlist's own rules — no token recorded, not
+  a versioned release, not a wrapped, staked or bridged product, not an exchange.
+  <span id="liveCount"></span> protocols whose token already trades are tracked
+  separately and excluded: their launch already happened, so they are not launch
+  candidates. A protocol "records no token" in DefiLlama; that is not proof it has
+  none.</p>
   <p class="src">Source: DefiLlama protocols, fetched 2026-11-14. Floor $50,000,000.</p>
 </footer>
 <script src="data.js"></script>
